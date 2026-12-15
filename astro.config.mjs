@@ -19,6 +19,10 @@ export default defineConfig({
       __VERSE_PRODUCTION_BUILD__: JSON.stringify(process.env.VERCEL_ENV === "production"),
     },
   },
+  security: {
+    // Trust only the canonical domain forwarded by Vercel for on-demand URLs.
+    allowedDomains: [{ hostname: new URL(config.site.base_url).hostname }],
+  },
   output: 'server',
   adapter: vercel({
     // Dynamic database-backed routes need the SQLite file at runtime.
