@@ -25,10 +25,9 @@ const pageDescription = description ? description : config.metadata.meta_descrip
 const pageImage = `${config.site.base_url}${
   image ? image : config.metadata.meta_image
 }`;
-const isProd = import.meta.env.PROD;
-const isVercel = import.meta.env.VERCEL == 1;
+const canonicalHostname = new URL(config.site.base_url).hostname;
 const shouldNoindex =
-  import.meta.env.VERCEL_ENV !== "production" || Astro.url.hostname !== "verse.xqrp.com" || noindex;
+  !__VERSE_PRODUCTION_BUILD__ || Astro.url.hostname !== canonicalHostname || noindex;
 ---
 
 

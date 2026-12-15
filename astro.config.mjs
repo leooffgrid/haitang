@@ -13,6 +13,12 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
+  vite: {
+    define: {
+      // Keep prerendered pages and on-demand pages on the same deployment policy.
+      __VERSE_PRODUCTION_BUILD__: JSON.stringify(process.env.VERCEL_ENV === "production"),
+    },
+  },
   output: 'server',
   adapter: vercel({
     // Dynamic database-backed routes need the SQLite file at runtime.
